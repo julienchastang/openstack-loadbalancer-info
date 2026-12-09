@@ -11,20 +11,20 @@ structured and user-friendly format. The script supports multiple output
 formats, including plain text, and JSON, Rich text (with colors and styling),
 allowing for a comprehensive view of the load balancing resources.
 
-Example of use:
+Examples (set LB_ID to your load balancer's UUID):
 
     - To display information about load balancer:
-    $ openstack-lb-info --type lb --id load_balancer_id
-    $ openstack-lb-info --type lb --name load_balancer_name
+    $ openstack-lb-info --type lb --id "$LB_ID"
+    $ openstack-lb-info --type lb --name test-lb
 
     - To display information about amphorae associated with load balancers:
-    $ openstack-lb-info --type amphora --id load_balancer_id
+    $ openstack-lb-info --type amphora --id "$LB_ID"
 
     - To display detailed information for load balancer resources:
-    $ openstack-lb-info --type lb --id load_balancer_id --details
+    $ openstack-lb-info --type lb --id "$LB_ID" --details
 
     - To display detailed information about amphorae associated with load balancer:
-    $ openstack-lb-info --type amphora --id load_balancer_id --details
+    $ openstack-lb-info --type amphora --id "$LB_ID" --details
 
 For additional usage and options, please refer to the script's command-line help:
 $ openstack-lb-info --help
@@ -62,12 +62,12 @@ def parse_parameters():
         argparse.Namespace: An object containing the parsed command-line arguments.
     """
     epilog = """
-    Example of use:
-        %(prog)s
-        %(prog)s --type lb --name my_lb
-        %(prog)s --type lb --id load_balancer_id
-        %(prog)s --type amphora --id load_balancer_id
-        %(prog)s --type amphora --id load_balancer_id --details
+    Examples (set LB_ID to your load balancer's UUID):
+        %(prog)s --type lb
+        %(prog)s --type lb --name test-lb
+        %(prog)s --type lb --id "$LB_ID"
+        %(prog)s --type amphora --id "$LB_ID"
+        %(prog)s --type amphora --id "$LB_ID" --details
     """
     parser = argparse.ArgumentParser(
         description="A script to show OpenStack load balancers information.",

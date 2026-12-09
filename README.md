@@ -60,6 +60,7 @@ A script to show OpenStack load balancers information.
 
 options:
   -h, --help            show this help message and exit
+  -d, --debug           Enable debug log messages. (default: False)
   --os-cloud OS_CLOUD   Name of the cloud to load from clouds.yaml.
                         (Default 'envvars', which uses OS_* env vars)
   -t {lb,amphora}, --type {lb,amphora}
@@ -86,12 +87,12 @@ options:
                         Max number of concurrent threads to fetch members details (1-32).
                         (default: 4)
 
-    Example of use:
-        openstack-lb-info
-        openstack-lb-info --type lb --name my_lb
-        openstack-lb-info --type lb --id load_balancer_id
-        openstack-lb-info --type amphora --id load_balancer_id
-        openstack-lb-info --type amphora --id load_balancer_id --details
+    Examples (set LB_ID to your load balancer's UUID):
+        openstack-lb-info --type lb
+        openstack-lb-info --type lb --name test-lb
+        openstack-lb-info --type lb --id "$LB_ID"
+        openstack-lb-info --type amphora --id "$LB_ID"
+        openstack-lb-info --type amphora --id "$LB_ID" --details
 
 ```
 

@@ -8,6 +8,8 @@ openstack-lb-info - A command-line tool for displaying OpenStack Load Balancer r
 
 # About
 
+This project is a fork of [thobiast/openstack-loadbalancer-info](https://github.com/thobiast/openstack-loadbalancer-info).
+
 This Python script interacts with an OpenStack cloud infrastructure and retrieve information about
 load balancers and their components such as listeners, pools, health monitors, members, and amphorae.
 It displays the information in a visually appealing and user-friendly way and provide a clear representation
@@ -110,15 +112,15 @@ For more information: https://docs.openstack.org/python-openstackclient/latest/c
 
 ## Installation
 
-Install from PyPI:
+Install the upstream release from PyPI:
 
 ```bash
 pip install openstack-lb-info
 ```
-Or, clone the repository and install from source in development mode:
+To install this fork with the JSON output and pool display fixes, clone it and install from source:
 
 ```bash
-git clone https://github.com/thobiast/openstack-loadbalancer-info.git
+git clone https://github.com/julienchastang/openstack-loadbalancer-info.git
 cd openstack-loadbalancer-info
 python3 -m venv venv
 source venv/bin/activate

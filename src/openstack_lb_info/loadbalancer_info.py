@@ -90,6 +90,9 @@ class LoadBalancerInfo:
                 information.
             listener_pool_ids (set[str]): A set of pool IDs associated with this
                 listener.
+
+        Returns:
+            bool: Whether the listener was found and added to the tree.
         """
         with self.formatter.status(f"Getting Listener details id [b]{listener_id}[/b]"):
             listener = self.openstack_api.retrieve_listener(listener_id)
@@ -107,8 +110,9 @@ class LoadBalancerInfo:
 
             for pool_id in listener_pool_ids:
                 self.add_pool_info(listener_tree, pool_id)
-        else:
-            self.formatter.add_empty_node(lb_tree, "Listener")
+            return True
+        self.formatter.add_empty_node(lb_tree, "Listener")
+        return False
 
     def add_l7policy_info(self, listener_tree, l7policy_id):
         """
@@ -263,17 +267,21 @@ class LoadBalancerInfo:
 
         if not self.lb.listeners:
             self.formatter.add_empty_node(self.lb_tree, "Listener")
-        else:
-            # Get all pools associated with this load balancer
-            lb_pools = list(self.openstack_api.retrieve_pools(loadbalancer_id=self.lb.id))
-            for listener in self.lb.listeners:
-                # Filter the ids of the pools attached to this specific listener
-                listener_pool_ids = {
-                    pool.id
-                    for pool in lb_pools
-                    if any(lstn.get("id") == listener["id"] for lstn in (pool.listeners or []))
-                }
-                self.add_listener_info(self.lb_tree, listener["id"], listener_pool_ids)
+
+        lb_pools = list(self.openstack_api.retrieve_pools(loadbalancer_id=self.lb.id))
+        nested_pool_ids = set()
+        for listener in self.lb.listeners or []:
+            listener_pool_ids = {
+                pool.id
+                for pool in lb_pools
+                if any(lstn.get("id") == listener["id"] for lstn in (pool.listeners or []))
+            }
+            if self.add_listener_info(self.lb_tree, listener["id"], listener_pool_ids):
+                nested_pool_ids.update(listener_pool_ids)
+
+        for pool in lb_pools:
+            if pool.id not in nested_pool_ids:
+                self.add_pool_info(self.lb_tree, pool.id)
 
         self.formatter.rule(
             f"[b]Loadbalancer ID: {self.lb.id} [bright_blue]({self.lb.name})[/]",

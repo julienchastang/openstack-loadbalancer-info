@@ -23,6 +23,10 @@ Below are the key features and components:
 - Present information in a structured and colorful format using the Rich library.
 - Support output in different formats, including Rich text, plain text, and JSON.
 
+JSON output is a single array with one entry per matching load balancer in either mode.
+When no load balancers match, the command prints `[]` and exits with status 1.
+Logs, including debug messages, go to stderr.
+
 ## Information Display
 
 The program provides two main modes for displaying information:

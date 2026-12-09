@@ -442,10 +442,14 @@ class JSONOutputFormatter(OutputFormatter):
     """Formatter for JSON output."""
 
     def __init__(self):
-        self.data = None
+        self.trees = []
 
     def print_tree(self, tree):
-        print(json.dumps(tree, indent=4))
+        self.trees.append(tree)
+
+    def flush(self):
+        """Write the complete JSON result."""
+        print(json.dumps(self.trees, indent=4))
 
     def print(self, message):
         if not message:

@@ -246,7 +246,7 @@ def setup_logging(log_level):
         fmt=msg_fmt,
         datefmt=datefmt,
     )
-    handler = logging.StreamHandler(sys.stdout)
+    handler = logging.StreamHandler(sys.stderr)
     handler.setFormatter(formatter)
 
     root_logger = logging.getLogger()
@@ -355,7 +355,10 @@ def main():
     log.info("Found %d load balancer(s) to process.", len(filtered_lbs))
 
     if not filtered_lbs:
-        formatter.print("No load balancer(s) found.")
+        if isinstance(formatter, JSONOutputFormatter):
+            formatter.flush()
+        else:
+            formatter.print("No load balancer(s) found.")
         sys.exit(1)
 
     context = ProcessingContext(
@@ -374,6 +377,9 @@ def main():
         else:
             lb_info = LoadBalancerInfo(lb, context)
             lb_info.display_lb_info()
+
+    if isinstance(formatter, JSONOutputFormatter):
+        formatter.flush()
 
 
 ##############################################################################
